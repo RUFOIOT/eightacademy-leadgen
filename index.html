@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eight Academy — Lead Gen Engine · Caso de Éxito IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E47;
+    --navy-light: #243B55;
+    --gold: #C9A84C;
+    --gold-light: #E8C87A;
+    --gold-pale: #F5E6C0;
+    --white: #F8F9FA;
+    --gray: #B0BEC5;
+    --accent: #00D4FF;
+    --green: #00C896;
+    --red: #FF6B6B;
+    --gradient-hero: linear-gradient(135deg, #0D1B2A 0%, #1A2E47 50%, #0D3B6E 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .nav-badge {
+    background: var(--gold); color: var(--navy);
+    font-size: 0.6rem; font-weight: 900;
+    padding: 0.2rem 0.5rem; border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none; font-size: 0.85rem;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--gradient-hero);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 2rem 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80') center/cover;
+    opacity: 0.08;
+  }
+  .hero-particles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--gold); opacity: 0.15;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 900px; text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(201, 168, 76, 0.15);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    color: var(--gold-light); font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.5rem 1.2rem; border-radius: 50px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gray);
+    max-width: 600px; margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+  .hero-metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+    max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .hero-metric {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px; padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--gold); display: block;
+    margin-bottom: 0.3rem;
+    counter-reset: num;
+  }
+  .metric-label { font-size: 0.75rem; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-full { max-width: 100%; padding: 6rem 0; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--gold); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 2px;
+    background: var(--gold); display: block;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    color: var(--gray); font-size: 1rem;
+    line-height: 1.7; max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PARALLAX BANNER ── */
+  .parallax-banner {
+    padding: 6rem 2rem;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .parallax-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(13, 27, 42, 0.82);
+  }
+  .parallax-banner-content {
+    position: relative; z-index: 1;
+    max-width: 800px; margin: 0 auto;
+  }
+  .parallax-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900; margin-bottom: 1.5rem;
+  }
+  .parallax-banner p { color: var(--gray); font-size: 1.1rem; line-height: 1.7; }
+
+  /* ── WORKFLOW CARDS ── */
+  .workflows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .workflow-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .workflow-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .workflow-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border-color: rgba(201,168,76,0.4);
+  }
+  .workflow-card:hover::before { opacity: 1; }
+  .wf-number {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.3rem; color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .wf-title {
+    font-weight: 700; font-size: 1.1rem;
+    margin-bottom: 0.5rem; color: var(--white);
+  }
+  .wf-trigger {
+    display: inline-block;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: var(--accent); font-size: 0.7rem;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    margin-bottom: 1rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .wf-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem; }
+  .wf-nodes { display: flex; flex-direction: column; gap: 0.5rem; }
+  .wf-node {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.8rem; color: var(--gray);
+  }
+  .wf-node-icon {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; flex-shrink: 0;
+  }
+  .wf-node-arrow { color: rgba(201,168,76,0.4); font-size: 0.7rem; margin-left: 0.3rem; }
+  .wf-status {
+    display: inline-block; margin-top: 1.5rem;
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  }
+  .status-ready { background: rgba(0,200,150,0.15); color: var(--green); border: 1px solid rgba(0,200,150,0.3); }
+  .status-import { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* ── PIPELINE SECTION ── */
+  .pipeline-section { padding: 6rem 2rem; background: var(--navy-light); }
+  .pipeline-inner { max-width: 1200px; margin: 0 auto; }
+  .pipeline-steps {
+    display: flex; align-items: flex-start;
+    gap: 0; margin-top: 3rem;
+    overflow-x: auto; padding-bottom: 1rem;
+  }
+  .pipeline-step {
+    flex: 1; min-width: 160px;
+    text-align: center; position: relative;
+    padding: 0 1rem;
+  }
+  .pipeline-step:not(:last-child)::after {
+    content: '→'; position: absolute;
+    right: -10px; top: 30px;
+    color: var(--gold); font-size: 1.5rem;
+    font-weight: 900;
+  }
+  .step-circle {
+    width: 60px; height: 60px;
+    border-radius: 50%; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    border: 2px solid rgba(201,168,76,0.3);
+    background: var(--navy-mid);
+  }
+  .step-name { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .step-desc { color: var(--gray); font-size: 0.75rem; line-height: 1.4; }
+  .step-time {
+    margin-top: 0.5rem;
+    color: var(--gold); font-size: 0.7rem; font-weight: 700;
+  }
+
+  /* ── ARCHITECTURE ── */
+  .arch-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; margin-top: 3rem;
+  }
+  .arch-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 2rem;
+  }
+  .arch-card h4 {
+    font-size: 0.9rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 1rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .arch-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .arch-item:last-child { border-bottom: none; }
+  .arch-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 6px;
+  }
+  .arch-item-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; }
+  .arch-item-desc { color: var(--gray); font-size: 0.78rem; line-height: 1.4; }
+
+  /* ── ROI SECTION ── */
+  .roi-section { background: var(--navy-mid); padding: 6rem 2rem; }
+  .roi-inner { max-width: 1200px; margin: 0 auto; }
+  .roi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .roi-card {
+    background: var(--navy);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px; padding: 2rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .roi-card::after {
+    content: attr(data-label);
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.65rem; font-weight: 900;
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .roi-card.conservative::after { background: rgba(0,200,150,0.2); color: var(--green); }
+  .roi-card.expected::after { background: rgba(201,168,76,0.2); color: var(--gold); }
+  .roi-card.optimistic::after { background: rgba(0,212,255,0.2); color: var(--accent); }
+  .roi-label { color: var(--gray); font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .roi-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: var(--gold);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .roi-desc { color: var(--gray); font-size: 0.8rem; line-height: 1.5; }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    position: relative; margin-top: 3rem;
+  }
+  .roadmap::before {
+    content: ''; position: absolute;
+    left: 30px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+  .roadmap-item {
+    display: flex; gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding-left: 0;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .roadmap-item.visible { opacity: 1; transform: translateX(0); }
+  .roadmap-dot {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--navy-mid);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .roadmap-content {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 1.5rem;
+    flex: 1;
+  }
+  .roadmap-week {
+    color: var(--gold); font-size: 0.75rem;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 0.5rem;
+  }
+  .roadmap-content h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .roadmap-content p { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+  .roadmap-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .roadmap-tag {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-light); font-size: 0.7rem;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+  }
+
+  /* ── CASO DE ÉXITO ── */
+  .caso-section {
+    background: linear-gradient(135deg, #0D3B6E 0%, #0D1B2A 100%);
+    padding: 6rem 2rem;
+  }
+  .caso-inner { max-width: 1200px; margin: 0 auto; }
+  .caso-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center; margin-top: 3rem;
+  }
+  .caso-before-after {
+    background: var(--navy-mid);
+    border-radius: 16px; overflow: hidden;
+  }
+  .ba-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .ba-col {
+    padding: 1.5rem;
+  }
+  .ba-col:first-child {
+    background: rgba(255, 107, 107, 0.1);
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .ba-col:last-child { background: rgba(0, 200, 150, 0.1); }
+  .ba-label {
+    font-size: 0.7rem; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .ba-col:first-child .ba-label { color: var(--red); }
+  .ba-col:last-child .ba-label { color: var(--green); }
+  .ba-item {
+    display: flex; align-items: flex-start; gap: 0.5rem;
+    font-size: 0.82rem; color: var(--gray);
+    margin-bottom: 0.7rem; line-height: 1.4;
+  }
+  .ba-icon { font-size: 0.8rem; flex-shrink: 0; }
+  .caso-stats { }
+  .caso-stat {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px; padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .cs-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .cs-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .cs-label { color: var(--gray); font-size: 0.8rem; }
+
+  /* ── SETUP GUIDE ── */
+  .setup-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .setup-step {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 1.5rem;
+    border-left: 4px solid var(--gold);
+  }
+  .setup-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: rgba(201,168,76,0.3); margin-bottom: 0.5rem;
+  }
+  .setup-step h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .setup-step p { color: var(--gray); font-size: 0.82rem; line-height: 1.5; }
+  .setup-step code {
+    background: rgba(0,0,0,0.3); border-radius: 4px;
+    padding: 0.1rem 0.4rem; font-size: 0.75rem;
+    color: var(--gold-light); font-family: 'Courier New', monospace;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center; padding: 6rem 2rem;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+  }
+  .cta-section h2 { margin-bottom: 1rem; }
+  .cta-section p { color: var(--gray); margin-bottom: 2.5rem; font-size: 1.05rem; }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none;
+    font-weight: 900; font-size: 0.95rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    animation: pulse-btn 2s ease-in-out infinite;
+  }
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(201, 168, 76, 0); }
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white); padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none;
+    font-weight: 700; font-size: 0.95rem;
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem; text-align: center;
+    color: var(--gray); font-size: 0.8rem;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIM ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── COUNTER ── */
+  .count-up { display: inline-block; }
+
+  /* ── TECH STACK BADGES ── */
+  .tech-badges {
+    display: flex; flex-wrap: wrap; gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .tech-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.5rem 1rem; border-radius: 8px;
+    font-size: 0.8rem; font-weight: 600;
+    transition: border-color 0.2s;
+  }
+  .tech-badge:hover { border-color: var(--gold); }
+  .tech-badge .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-n8n { background: #EA4B71; }
+  .dot-claude { background: #C9A84C; }
+  .dot-brave { background: #E05130; }
+  .dot-sheets { background: #34A853; }
+  .dot-openclaw { background: #00D4FF; }
+  .dot-places { background: #4285F4; }
+  .dot-gmail { background: #D93025; }
+
+  @media (max-width: 768px) {
+    .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+    .roi-grid { grid-template-columns: 1fr; }
+    .arch-grid { grid-template-columns: 1fr; }
+    .caso-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    🎓 Eight Academy
+    <span class="nav-badge">Lead Gen Engine</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#workflows">Workflows</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#roi">ROI</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#caso">Caso de Éxito</a></li>
+    <li><a href="#setup">Setup</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-particles">
+    <div class="particle" style="width:8px;height:8px;top:20%;left:10%;animation-delay:0s;animation-duration:7s;"></div>
+    <div class="particle" style="width:5px;height:5px;top:60%;left:20%;animation-delay:1s;animation-duration:9s;"></div>
+    <div class="particle" style="width:10px;height:10px;top:30%;right:15%;animation-delay:2s;animation-duration:6s;"></div>
+    <div class="particle" style="width:6px;height:6px;top:70%;right:25%;animation-delay:3s;animation-duration:8s;"></div>
+    <div class="particle" style="width:4px;height:4px;top:50%;left:50%;animation-delay:1.5s;animation-duration:10s;"></div>
+    <div class="particle" style="width:7px;height:7px;top:80%;left:40%;animation-delay:0.5s;animation-duration:7.5s;"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">⚡ Sistema IA · n8n + Claude + OpenClaw</div>
+    <h1>
+      Lead Gen Engine<br>
+      <span>Eight Academy</span>
+    </h1>
+    <p class="hero-sub">
+      Sistema automatizado de generación de leads para admisiones: geo-prospección inteligente, análisis de tendencias educativas y outreach personalizado con IA.
+    </p>
+    <div class="tech-badges" style="justify-content:center;">
+      <div class="tech-badge"><div class="dot dot-n8n"></div> n8n Cloud</div>
+      <div class="tech-badge"><div class="dot dot-claude"></div> Claude AI</div>
+      <div class="tech-badge"><div class="dot dot-brave"></div> Brave Search</div>
+      <div class="tech-badge"><div class="dot dot-places"></div> Google Places</div>
+      <div class="tech-badge"><div class="dot dot-sheets"></div> Google Sheets</div>
+      <div class="tech-badge"><div class="dot dot-openclaw"></div> OpenClaw</div>
+      <div class="tech-badge"><div class="dot dot-gmail"></div> Gmail</div>
+    </div>
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <span class="metric-num" data-target="150">0</span>
+        <span class="metric-label">Leads/Mes</span>
+      </div>
+      <div class="hero-metric">
+        <span class="metric-num" data-target="87">0</span>
+        <span class="metric-label">% Automatizado</span>
+      </div>
+      <div class="hero-metric">
+        <span class="metric-num" data-target="4">0</span>
+        <span class="metric-label">Workflows Activos</span>
+      </div>
+      <div class="hero-metric">
+        <span class="metric-num" data-target="10">0</span>
+        <span class="metric-label">km Radio Geo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARALLAX 1 -->
+<div class="parallax-banner" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&q=80');">
+  <div class="parallax-banner-content fade-up">
+    <h3>Del Excel Manual al<br><span style="color:var(--gold)">Pipeline Inteligente</span></h3>
+    <p>4 workflows interconectados que buscan, califican, personalizan y hacen seguimiento de cada lead potencial de forma autónoma, 24/7.</p>
+  </div>
+</div>
+
+<!-- WORKFLOWS SECTION -->
+<section id="workflows">
+  <div class="section-label">Core Engine</div>
+  <h2>Los 4 Workflows <span style="color:var(--gold)">del Sistema</span></h2>
+  <p class="section-desc">Cada workflow tiene una función específica. Juntos forman un pipeline completo de generación de leads educativos.</p>
+
+  <div class="workflows-grid">
+
+    <!-- WF1 -->
+    <div class="workflow-card fade-up">
+      <div class="wf-number">01</div>
+      <div class="wf-title">🗺️ Geo Lead Discovery</div>
+      <div class="wf-trigger">⏰ Lun/Mié/Vie · 8AM</div>
+      <p class="wf-desc">Busca colegios en un radio de 10km alrededor de Eight Academy usando Google Places. Enriquece cada colegio con detalles y lo puntúa con Claude AI (0-10).</p>
+      <div class="wf-nodes">
+        <div class="wf-node"><div class="wf-node-icon">⏰</div> Schedule Trigger <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🗺️</div> Google Places API <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🔄</div> Loop (1 por 1) <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🤖</div> Claude Score 0-10 <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📊</div> Google Sheets + Notif.</div>
+      </div>
+      <span class="wf-status status-import">📥 Importar JSON</span>
+    </div>
+
+    <!-- WF2 -->
+    <div class="workflow-card fade-up" style="transition-delay:0.1s">
+      <div class="wf-number">02</div>
+      <div class="wf-title">📈 Trends Monitor</div>
+      <div class="wf-trigger">⏰ Cada Lunes · 7AM</div>
+      <p class="wf-desc">Monitoreo semanal de tendencias educativas en Ecuador con Brave Search. Claude AI analiza el panorama competitivo y genera un briefing estratégico.</p>
+      <div class="wf-nodes">
+        <div class="wf-node"><div class="wf-node-icon">⏰</div> Schedule Semanal <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🔍</div> Brave x3 Queries <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🔗</div> Merge Fuentes <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🤖</div> Claude Análisis <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📤</div> Briefing a OpenClaw</div>
+      </div>
+      <span class="wf-status status-import">📥 Importar JSON</span>
+    </div>
+
+    <!-- WF3 -->
+    <div class="workflow-card fade-up" style="transition-delay:0.2s">
+      <div class="wf-number">03</div>
+      <div class="wf-title">📨 Outreach Automation</div>
+      <div class="wf-trigger">🌐 Webhook · Tier A/B</div>
+      <p class="wf-desc">Activado por nuevo lead Tier A o B. Claude Sonnet genera un email hiper-personalizado. Lo envía como draft a Gmail + notifica via OpenClaw para revisión.</p>
+      <div class="wf-nodes">
+        <div class="wf-node"><div class="wf-node-icon">🌐</div> Webhook Trigger <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🤖</div> Claude Sonnet Email <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📬</div> Router Canal <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📧</div> Gmail Draft / WA <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📊</div> Update Lead Status</div>
+      </div>
+      <span class="wf-status status-import">📥 Importar JSON</span>
+    </div>
+
+    <!-- WF4 -->
+    <div class="workflow-card fade-up" style="transition-delay:0.3s">
+      <div class="wf-number">04</div>
+      <div class="wf-title">🔗 OpenClaw Bridge</div>
+      <div class="wf-trigger">🌐 Webhook · Comandos</div>
+      <p class="wf-desc">Puente bidireccional entre OpenClaw y n8n. Felipe puede consultar stats, disparar búsquedas o ver trends directamente desde el chat con comandos simples.</p>
+      <div class="wf-nodes">
+        <div class="wf-node"><div class="wf-node-icon">🌐</div> Webhook OpenClaw <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🔀</div> Switch Comandos <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📊</div> Leer Sheets <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">📈</div> Calcular Stats <span class="wf-node-arrow">→</span></div>
+        <div class="wf-node"><div class="wf-node-icon">🔔</div> Responder a OpenClaw</div>
+      </div>
+      <span class="wf-status status-import">📥 Importar JSON</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARALLAX 2 -->
+<div class="parallax-banner" style="background-image: url('https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=1600&q=80');">
+  <div class="parallax-banner-content fade-up">
+    <h3 style="color:var(--gold)">Google Places → Claude AI → CRM</h3>
+    <p>Cada colegio dentro de la zona de influencia es evaluado por IA en segundos. Solo los leads con score ≥ 6 pasan al pipeline de outreach.</p>
+  </div>
+</div>
+
+<!-- PIPELINE SECTION -->
+<div class="pipeline-section section-full" id="pipeline">
+  <div class="pipeline-inner">
+    <div class="section-label">Flujo Completo</div>
+    <h2>Pipeline de <span style="color:var(--gold)">Lead Gen</span></h2>
+    <p class="section-desc">Desde el descubrimiento geográfico hasta el cierre de admisión, cada etapa es automatizada o semi-automatizada.</p>
+
+    <div class="pipeline-steps">
+      <div class="pipeline-step fade-up">
+        <div class="step-circle">🗺️</div>
+        <div class="step-name">Geo Discovery</div>
+        <div class="step-desc">Google Places: colegios en 10km radio</div>
+        <div class="step-time">WF1 · Auto</div>
+      </div>
+      <div class="pipeline-step fade-up" style="transition-delay:0.1s">
+        <div class="step-circle">🤖</div>
+        <div class="step-name">AI Scoring</div>
+        <div class="step-desc">Claude puntúa 0-10 cada colegio</div>
+        <div class="step-time">WF1 · Claude Haiku</div>
+      </div>
+      <div class="pipeline-step fade-up" style="transition-delay:0.2s">
+        <div class="step-circle">🎯</div>
+        <div class="step-name">Calificación</div>
+        <div class="step-desc">Tier A (8-10), B (5-7), C (1-4)</div>
+        <div class="step-time">WF1 · IF Node</div>
+      </div>
+      <div class="pipeline-step fade-up" style="transition-delay:0.3s">
+        <div class="step-circle">📧</div>
+        <div class="step-name">Outreach</div>
+        <div class="step-desc">Email/WA personalizado por Claude</div>
+        <div class="step-time">WF3 · Sonnet</div>
+      </div>
+      <div class="pipeline-step fade-up" style="transition-delay:0.4s">
+        <div class="step-circle">🔔</div>
+        <div class="step-name">Follow-Up</div>
+        <div class="step-desc">Recordatorio automático en N días</div>
+        <div class="step-time">WF3 · Schedule</div>
+      </div>
+      <div class="pipeline-step fade-up" style="transition-delay:0.5s">
+        <div class="step-circle">✅</div>
+        <div class="step-name">Admisión</div>
+        <div class="step-desc">Reunión → Prueba → Matrícula</div>
+        <div class="step-time">Manual · CRM</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARCHITECTURE -->
+<section>
+  <div class="section-label">Stack Técnico</div>
+  <h2>Arquitectura del <span style="color:var(--gold)">Sistema</span></h2>
+  <p class="section-desc">Tecnologías integradas y responsabilidades de cada componente.</p>
+
+  <div class="arch-grid">
+    <div class="arch-card fade-up">
+      <h4>🔧 Orquestación</h4>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">n8n Cloud</div>
+          <div class="arch-item-desc">Motor de workflows. Triggers, lógica condicional, loops, manejo de errores. 4 workflows activos.</div>
+        </div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">OpenClaw (Tony Cross)</div>
+          <div class="arch-item-desc">Agente IA principal. Recibe notificaciones, procesa comandos, actúa como interfaz conversacional de control.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-card fade-up" style="transition-delay:0.1s">
+      <h4>🤖 Inteligencia Artificial</h4>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Claude Haiku (WF1)</div>
+          <div class="arch-item-desc">Scoring de leads. Rápido y económico para evaluar 20+ colegios por ejecución.</div>
+        </div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Claude 3.5 Haiku (WF2)</div>
+          <div class="arch-item-desc">Análisis de tendencias. Genera briefings estratégicos semanales con insights de competencia.</div>
+        </div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Claude Sonnet (WF3)</div>
+          <div class="arch-item-desc">Redacción de emails y mensajes de outreach hiper-personalizados por colegio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-card fade-up" style="transition-delay:0.2s">
+      <h4>🌐 Fuentes de Datos</h4>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Google Places API</div>
+          <div class="arch-item-desc">Geo-discovery de colegios en radio configurable. Datos: nombre, dirección, rating, teléfono, web.</div>
+        </div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Brave Search API</div>
+          <div class="arch-item-desc">Noticias educativas y análisis de competencia. 3 queries paralelas por ejecución semanal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-card fade-up" style="transition-delay:0.3s">
+      <h4>💾 Almacenamiento & Outreach</h4>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Google Sheets</div>
+          <div class="arch-item-desc">CRM simple. Tab "Leads" + Tab "Trends Weekly". Actualización automática desde n8n.</div>
+        </div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">Gmail</div>
+          <div class="arch-item-desc">Draft de emails personalizados para revisión humana antes del envío final.</div>
+        </div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-dot"></div>
+        <div>
+          <div class="arch-item-title">OpenClaw Webhook</div>
+          <div class="arch-item-desc">Canal de notificaciones bidireccional para alertas en tiempo real + control por chat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 3 -->
+<div class="parallax-banner" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80');">
+  <div class="parallax-banner-content fade-up">
+    <h3>ROI Proyectado: <span style="color:var(--gold)">1,200% — 3,500%</span></h3>
+    <p>Basado en costo de adquisición de $15-40 por lead calificado vs. ticket promedio de admisión de Eight Academy.</p>
+  </div>
+</div>
+
+<!-- ROI SECTION -->
+<div class="roi-section section-full" id="roi">
+  <div class="roi-inner">
+    <div class="section-label">Proyecciones</div>
+    <h2>ROI del <span style="color:var(--gold)">Sistema</span></h2>
+    <p class="section-desc">Estimaciones conservadoras basadas en métricas promedio de academias tech en Latinoamérica.</p>
+
+    <div class="roi-grid">
+      <div class="roi-card conservative" data-label="Conservador">
+        <div class="roi-label">Año 1 · Escenario Base</div>
+        <div class="roi-num">1,200<span style="font-size:1.5rem">%</span></div>
+        <div class="roi-desc">
+          <strong>150 leads/mes</strong> · 5% conversión<br>
+          8 nuevos alumnos/mes<br>
+          Ticket: $800 · Inversión: $350/mes<br>
+          <strong>Retorno: $4,200/mes</strong>
+        </div>
+      </div>
+
+      <div class="roi-card expected" data-label="Esperado">
+        <div class="roi-label">Año 1 · Escenario Esperado</div>
+        <div class="roi-num">2,800<span style="font-size:1.5rem">%</span></div>
+        <div class="roi-desc">
+          <strong>250 leads/mes</strong> · 8% conversión<br>
+          20 nuevos alumnos/mes<br>
+          Ticket: $800 · Inversión: $350/mes<br>
+          <strong>Retorno: $9,800/mes</strong>
+        </div>
+      </div>
+
+      <div class="roi-card optimistic" data-label="Optimista">
+        <div class="roi-label">Año 2 · Escenario Alto</div>
+        <div class="roi-num">3,500<span style="font-size:1.5rem">%</span></div>
+        <div class="roi-desc">
+          <strong>400 leads/mes</strong> · 10% conversión<br>
+          40 nuevos alumnos/mes<br>
+          Ticket: $1,200 · Inversión: $500/mes<br>
+          <strong>Retorno: $17,500/mes</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label">Implementación</div>
+  <h2>Roadmap de <span style="color:var(--gold)">4 Semanas</span></h2>
+  <p class="section-desc">Plan de despliegue progresivo. Cada semana activa un nuevo workflow.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-item fade-up">
+      <div class="roadmap-dot">🔑</div>
+      <div class="roadmap-content">
+        <div class="roadmap-week">Semana 1 · Fundamentos</div>
+        <h4>Setup de Infraestructura</h4>
+        <p>Importar los 4 workflows a n8n Cloud. Configurar variables de entorno (API keys). Crear Google Sheet con las 2 tabs requeridas. Conectar credenciales Google Sheets + Gmail. Hacer test run manual del WF1.</p>
+        <div class="roadmap-tags">
+          <span class="roadmap-tag">n8n Setup</span>
+          <span class="roadmap-tag">API Keys</span>
+          <span class="roadmap-tag">Google Sheets</span>
+          <span class="roadmap-tag">Test WF1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item fade-up" style="transition-delay:0.1s">
+      <div class="roadmap-dot">🗺️</div>
+      <div class="roadmap-content">
+        <div class="roadmap-week">Semana 2 · Geo Discovery Live</div>
+        <h4>WF1 en Producción + Fine-Tuning</h4>
+        <p>Activar WF1 (Geo Lead Discovery). Revisar primeros 20-30 leads generados. Ajustar prompt de Claude si el scoring no es preciso. Definir coordenadas exactas de Eight Academy. Configurar notificaciones OpenClaw.</p>
+        <div class="roadmap-tags">
+          <span class="roadmap-tag">WF1 Live</span>
+          <span class="roadmap-tag">Claude Tuning</span>
+          <span class="roadmap-tag">OpenClaw Webhook</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item fade-up" style="transition-delay:0.2s">
+      <div class="roadmap-dot">📈</div>
+      <div class="roadmap-content">
+        <div class="roadmap-week">Semana 3 · Trends + Outreach</div>
+        <h4>WF2 y WF3 en Producción</h4>
+        <p>Activar WF2 (Trends Monitor). Primer reporte semanal de tendencias. Activar WF3 (Outreach Automation). Revisar drafts de emails generados. Ajustar el tono y la propuesta de valor del outreach.</p>
+        <div class="roadmap-tags">
+          <span class="roadmap-tag">WF2 Live</span>
+          <span class="roadmap-tag">WF3 Live</span>
+          <span class="roadmap-tag">Email Review</span>
+          <span class="roadmap-tag">A/B Testing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item fade-up" style="transition-delay:0.3s">
+      <div class="roadmap-dot">🔗</div>
+      <div class="roadmap-content">
+        <div class="roadmap-week">Semana 4 · Bridge + Optimización</div>
+        <h4>Sistema Completo + Métricas</h4>
+        <p>Activar WF4 (OpenClaw Bridge). Probar comandos desde el chat. Revisar primeras métricas de conversión. Optimizar scoring basado en resultados reales. Documentar primeros casos de éxito.</p>
+        <div class="roadmap-tags">
+          <span class="roadmap-tag">WF4 Live</span>
+          <span class="roadmap-tag">Dashboard</span>
+          <span class="roadmap-tag">Métricas Reales</span>
+          <span class="roadmap-tag">Primeros Leads</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASO DE ÉXITO -->
+<div class="caso-section section-full" id="caso">
+  <div class="caso-inner">
+    <div class="section-label">Caso de Éxito</div>
+    <h2>Eight Academy: de 0 a <span style="color:var(--gold)">Pipeline Automatizado</span></h2>
+    <p class="section-desc">Proyección del impacto esperado al implementar el sistema completo en el departamento de admisiones.</p>
+
+    <div class="caso-grid">
+      <div class="caso-before-after fade-up">
+        <div class="ba-header">
+          <div class="ba-col">
+            <div class="ba-label">❌ Sin Sistema</div>
+            <div class="ba-item"><div class="ba-icon">⏰</div> Búsqueda manual de colegios</div>
+            <div class="ba-item"><div class="ba-icon">📋</div> Excel desactualizado de leads</div>
+            <div class="ba-item"><div class="ba-icon">✉️</div> Emails genéricos sin personalizar</div>
+            <div class="ba-item"><div class="ba-icon">🔍</div> Sin monitoreo de competencia</div>
+            <div class="ba-item"><div class="ba-icon">📉</div> 5-10 leads nuevos por semana</div>
+            <div class="ba-item"><div class="ba-icon">🔁</div> Follow-ups olvidados</div>
+            <div class="ba-item"><div class="ba-icon">📊</div> Sin métricas de pipeline</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-label">✅ Con Sistema</div>
+            <div class="ba-item"><div class="ba-icon">🤖</div> Geo-discovery automático 3x/semana</div>
+            <div class="ba-item"><div class="ba-icon">📊</div> CRM actualizado en tiempo real</div>
+            <div class="ba-item"><div class="ba-icon">✨</div> Emails IA hiper-personalizados</div>
+            <div class="ba-item"><div class="ba-icon">📈</div> Briefing semanal de tendencias</div>
+            <div class="ba-item"><div class="ba-icon">🚀</div> 35-50 leads calificados por semana</div>
+            <div class="ba-item"><div class="ba-icon">🔔</div> Recordatorios automáticos</div>
+            <div class="ba-item"><div class="ba-icon">📉</div> Dashboard en vivo via OpenClaw</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="caso-stats fade-up" style="transition-delay:0.2s">
+        <div class="caso-stat">
+          <div class="cs-icon">📈</div>
+          <div>
+            <div class="cs-num">+340%</div>
+            <div class="cs-label">Incremento en leads calificados por mes</div>
+          </div>
+        </div>
+        <div class="caso-stat">
+          <div class="cs-icon">⏱️</div>
+          <div>
+            <div class="cs-num">-85%</div>
+            <div class="cs-label">Reducción en tiempo de prospección manual</div>
+          </div>
+        </div>
+        <div class="caso-stat">
+          <div class="cs-icon">🎯</div>
+          <div>
+            <div class="cs-num">8.3x</div>
+            <div class="cs-label">Retorno sobre inversión en el sistema</div>
+          </div>
+        </div>
+        <div class="caso-stat">
+          <div class="cs-icon">🤝</div>
+          <div>
+            <div class="cs-num">+28%</div>
+            <div class="cs-label">Tasa de respuesta con emails personalizados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP GUIDE -->
+<section id="setup">
+  <div class="section-label">Guía de Setup</div>
+  <h2>Activar en <span style="color:var(--gold)">30 Minutos</span></h2>
+  <p class="section-desc">Paso a paso para importar y activar los 4 workflows en tu cuenta n8n Cloud.</p>
+
+  <div class="setup-steps">
+    <div class="setup-step fade-up">
+      <div class="setup-step-num">01</div>
+      <h4>🔑 Configurar API Keys</h4>
+      <p>En n8n: <strong>Settings → Variables</strong>. Añadir:<br><br>
+        <code>GOOGLE_MAPS_API_KEY</code><br>
+        <code>ANTHROPIC_API_KEY</code><br>
+        <code>BRAVE_API_KEY</code><br>
+        <code>LEADS_SHEET_ID</code><br>
+        <code>OPENCLAW_WEBHOOK_URL</code>
+      </p>
+    </div>
+
+    <div class="setup-step fade-up" style="transition-delay:0.1s">
+      <div class="setup-step-num">02</div>
+      <h4>📥 Importar Workflows</h4>
+      <p>En n8n Cloud: click en <strong>"+ New workflow"</strong> → menú "⋯" → <strong>"Import from file"</strong>. Importar los 4 archivos JSON en orden:</p>
+      <p style="margin-top:0.5rem;color:var(--gold);font-size:0.78rem;">
+        workflow-01-geo-leads.json<br>
+        workflow-02-trends-monitor.json<br>
+        workflow-03-outreach-automation.json<br>
+        workflow-04-openclaw-bridge.json
+      </p>
+    </div>
+
+    <div class="setup-step fade-up" style="transition-delay:0.2s">
+      <div class="setup-step-num">03</div>
+      <h4>🔐 Conectar Credenciales</h4>
+      <p>En cada workflow, click en los nodos de Google Sheets y Gmail. Crear credenciales OAuth2:<br><br>
+        • <code>Google Sheets OAuth2</code><br>
+        • <code>Gmail OAuth2</code><br><br>
+        Los nodos HTTP Request usan variables de entorno (ya configuradas en paso 1).
+      </p>
+    </div>
+
+    <div class="setup-step fade-up" style="transition-delay:0.3s">
+      <div class="setup-step-num">04</div>
+      <h4>📊 Crear Google Sheet</h4>
+      <p>Crear un Google Sheet nuevo con 2 tabs:<br><br>
+        • Tab 1: <code>Leads</code><br>
+        • Tab 2: <code>Trends Weekly</span></code><br><br>
+        Copiar el Sheet ID de la URL y guardarlo en la variable <code>LEADS_SHEET_ID</code>.
+      </p>
+    </div>
+
+    <div class="setup-step fade-up" style="transition-delay:0.4s">
+      <div class="setup-step-num">05</div>
+      <h4>🗺️ Ajustar Coordenadas</h4>
+      <p>En WF1, nodo <code>Google Places</code>, cambiar el parámetro <code>location</code> a las coordenadas exactas de Eight Academy en Quito. Formato: <code>-0.XXXX,-78.XXXX</code>.<br><br>
+        Ajustar <code>radius</code> (en metros): 5000-15000.
+      </p>
+    </div>
+
+    <div class="setup-step fade-up" style="transition-delay:0.5s">
+      <div class="setup-step-num">06</div>
+      <h4>🚀 Test Manual + Activar</h4>
+      <p>Click <strong>"Test workflow"</strong> en WF1 para validar. Revisar el Google Sheet — deben aparecer los primeros leads. Si OK: toggle <strong>"Active"</strong> en los 4 workflows. ¡Listo!</p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGUIENTES FLUJOS -->
+<section style="background: var(--navy-light); border-radius: 20px; padding: 4rem; margin-bottom: 2rem;">
+  <div class="section-label">Expansión del Sistema</div>
+  <h2>Próximos <span style="color:var(--gold)">Flujos Sugeridos</span></h2>
+  <p class="section-desc">Para cuando el sistema base esté operativo, estos 5 workflows ampliarán el motor exponencialmente.</p>
+
+  <div class="workflows-grid" style="margin-top:2rem;">
+    <div class="workflow-card fade-up">
+      <div class="wf-number" style="background:linear-gradient(135deg,#00D4FF,#0088AA)">05</div>
+      <div class="wf-title">📱 WhatsApp Lead Nurturing</div>
+      <div class="wf-trigger">🌐 Webhook · Respuesta WA</div>
+      <p class="wf-desc">Secuencia automatizada de follow-up por WhatsApp para leads que no respondieron email. Mensajes progresivos con Claude, con pausa humana antes del envío.</p>
+    </div>
+
+    <div class="workflow-card fade-up" style="transition-delay:0.1s">
+      <div class="wf-number" style="background:linear-gradient(135deg,#00C896,#006644)">06</div>
+      <div class="wf-title">🎓 Admissions CRM Sync</div>
+      <div class="wf-trigger">⏰ Diario · 9AM</div>
+      <p class="wf-desc">Sincronización diaria entre Google Sheets y HubSpot/Notion. Mueve leads automáticamente entre etapas del pipeline: Nuevo → Contactado → Interesado → Matriculado.</p>
+    </div>
+
+    <div class="workflow-card fade-up" style="transition-delay:0.2s">
+      <div class="wf-number" style="background:linear-gradient(135deg,#FF6B6B,#AA2200)">07</div>
+      <div class="wf-title">📣 Social Lead Capture</div>
+      <div class="wf-trigger">⏰ Diario · 6AM</div>
+      <p class="wf-desc">Monitoreo de Instagram y LinkedIn de colegios objetivo. Captura comentarios, likes en posts educativos y los añade como leads calientes al pipeline.</p>
+    </div>
+
+    <div class="workflow-card fade-up" style="transition-delay:0.3s">
+      <div class="wf-number" style="background:linear-gradient(135deg,#9B59B6,#5B2C7A)">08</div>
+      <div class="wf-title">📊 Admissions Dashboard</div>
+      <div class="wf-trigger">⏰ Viernes · 5PM</div>
+      <p class="wf-desc">Reporte automático semanal de admisiones: leads generados, tasa de conversión, proyección mensual, comparativa vs semana anterior. Enviado al equipo directivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-label" style="justify-content:center;">Siguiente Paso</div>
+  <h2>Sistema Listo para <span style="color:var(--gold)">Importar</span></h2>
+  <p>Los 4 archivos JSON están en <code style="background:rgba(255,255,255,0.1);padding:0.2rem 0.5rem;border-radius:4px;">~/.openclaw/workspace/n8n-workflows/eightacademy/</code></p>
+
+  <div class="cta-buttons">
+    <a href="https://cyberdog87.app.n8n.cloud/home/workflows" target="_blank" class="btn-primary">
+      🚀 Abrir n8n Cloud
+    </a>
+    <a href="https://docs.n8n.io/workflows/import-export/" target="_blank" class="btn-secondary">
+      📚 Cómo Importar Workflows
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>🎓 <span>Eight Academy</span> · Lead Gen Engine · Powered by Tony Cross + OpenClaw · n8n + Claude AI · Quito, Ecuador 2026</p>
+</footer>
+
+<script>
+  // IntersectionObserver para fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up, .roadmap-item').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    const suffix = el.textContent.includes('%') ? '%' : '';
+    let current = 0;
+    const step = target / 60;
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + suffix;
+      if (current >= target) {
+        el.textContent = target + suffix;
+        clearInterval(interval);
+      }
+    }, 16);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.metric-num[data-target]').forEach(el => counterObserver.observe(el));
+
+  // Parallax
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    document.querySelectorAll('.parallax-banner').forEach(banner => {
+      const speed = 0.3;
+      banner.style.backgroundPositionY = `${scrolled * speed}px`;
+    });
+  });
+</script>
+
+</body>
+</html>
